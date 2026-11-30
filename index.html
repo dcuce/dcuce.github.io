@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
-<head>
+<head><!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0KRP1WG5G0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0KRP1WG5G0');
+  // 예약·톡톡·전화 버튼 클릭 기록
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('booking.naver.com') > -1) gtag('event','click_booking');
+    else if(h.indexOf('talk.naver.com') > -1) gtag('event','click_talktalk');
+    else if(h.indexOf('tel:') === 0) gtag('event','click_call');
+  }, true);
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>더블체크진단평가 | 중고차 구매 후 정밀점검 · 성능보증보험 확인</title>
